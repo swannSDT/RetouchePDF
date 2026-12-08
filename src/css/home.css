@@ -1,0 +1,226 @@
+/* Simple homepage (simple-index.html + src/js/home.ts) */
+.home {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+}
+
+.home-hero {
+  text-align: center;
+  margin: 8px 0 20px;
+}
+.home-hero h1 {
+  color: #fff;
+  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.home-hero p {
+  margin-top: 6px;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.home-featured {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  margin: 0 auto 18px;
+  max-width: 720px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+  transition: transform 0.15s ease;
+}
+.home-featured:hover {
+  transform: translateY(-1px);
+}
+.home-featured:active {
+  transform: scale(0.99);
+}
+.home-featured-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 26px;
+}
+.home-featured-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.home-featured-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.home-featured-desc {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+.home-featured-arrow {
+  margin-left: auto;
+  font-size: 22px;
+  flex: none;
+}
+
+.home-search {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+.home-search i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 20px;
+  pointer-events: none;
+}
+.home-search input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 44px;
+  border-radius: 14px;
+  border: 1px solid #3f3f46;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 16px; /* >= 16px: no zoom on iOS */
+}
+.home-search input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.home-categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 720px) {
+  .home-categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .home-categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-cat-title {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 4px 8px;
+}
+
+.home-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.home-results .home-cat-list,
+.home-all .home-cat-list {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .home-results .home-cat-list,
+  .home-all .home-cat-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.home-tool {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: #f3f4f6;
+  transition: background-color 0.12s ease;
+}
+.home-tool:hover,
+.home-tool:focus-visible {
+  background: #2d2d30;
+  outline: none;
+}
+.home-tool:active {
+  background: #333338;
+}
+.home-tool-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 22px;
+}
+.home-tool-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-tool-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.home-tool-desc {
+  color: #9ca3af;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.home-results {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.home-empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 24px 0;
+}
+
+.home-more {
+  margin: 36px auto 0;
+  text-align: center;
+}
+.home-more button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid #3f3f46;
+  background: #2a2a2a;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+.home-more button:hover {
+  background: #323236;
+}
+.home-all {
+  margin-top: 20px;
+  text-align: left;
+}
