@@ -40,7 +40,7 @@ git diff --binary "upstream-$current" "upstream-$latest" -- . ':(exclude).github
 
 # Fichiers entièrement réécrits pour RetouchePDF : en cas de conflit, on garde
 # notre version (les changements de BentoPDF dessus sont ignorés).
-KEEP_OURS=(simple-index.html)
+KEEP_OURS=(simple-index.html 404.html)
 
 git apply --3way --index "$patch" || true
 for f in "${KEEP_OURS[@]}"; do

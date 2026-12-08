@@ -69,6 +69,22 @@ const LANGUAGE_PATTERN = [...supportedLanguages]
 const URL_LANGUAGE_REGEX = new RegExp(`^/(${LANGUAGE_PATTERN})(?:/|$)`);
 const LANGUAGE_PREFIX_REGEX = new RegExp(`^/(${LANGUAGE_PATTERN})(/.*)?$`);
 
+// Single-language site: an address with a language prefix (/fr/, /en/...)
+// does not exist, so send the visitor to the same page without the prefix.
+const redirectLanguagePrefix = (): void => {
+  if (import.meta.env.VITE_SINGLE_LANGUAGE !== 'true') return;
+  if (typeof window === 'undefined') return;
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const { pathname, search, hash } = window.location;
+  if (basePath && !pathname.startsWith(basePath)) return;
+  const rest = basePath ? pathname.slice(basePath.length) : pathname;
+  const m = rest.match(LANGUAGE_PREFIX_REGEX);
+  if (!m) return;
+  const target = (basePath + (m[2] || '/')).replace(/\/+/g, '/');
+  window.location.replace(target + search + hash);
+};
+redirectLanguagePrefix();
+
 export const getLanguageFromUrl = (): SupportedLanguage => {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   let path = window.location.pathname;
@@ -215,6 +231,7 @@ export const trHtml = (
 
 export const changeLanguage = (lang: SupportedLanguage): void => {
   if (!supportedLanguages.includes(lang)) return;
+  if (import.meta.env.VITE_SINGLE_LANGUAGE === 'true') return;
   setStoredItem(LANGUAGE_CHOICE_KEY, lang);
 
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
