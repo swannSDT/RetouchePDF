@@ -1,20 +1,9 @@
+# Les bibliothèques (npm) suivent les versions publiées de BentoPDF
+# (voir scripts/sync-upstream.sh) : on ne les met pas à jour une par une.
+# Seules les actions GitHub utilisées pour la mise en ligne sont suivies ici.
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
-    schedule:
-      interval: 'daily'
-    groups:
-      npm-dependencies:
-        patterns:
-          - '*'
-
   - package-ecosystem: 'github-actions'
-    directory: '/'
-    schedule:
-      interval: 'daily'
-
-  - package-ecosystem: 'docker'
     directory: '/'
     schedule:
       interval: 'weekly'
