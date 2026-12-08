@@ -15,9 +15,9 @@ jusqu’à 100 Mo par fichier : tout fonctionne tel quel.
 ## Mise en ligne (une seule fois)
 
 1. Sur GitHub, ouvrez votre dépôt puis **Settings → Pages**. Dans **Source**, choisissez **GitHub Actions**.
-2. (Facultatif) Avec un nom de domaine personnalisé, ajoutez dans **Settings → Secrets and variables →
-   Actions → Variables** une variable `BASE_URL` vide... ou plutôt de valeur `` (rien). Sans domaine
-   personnalisé, il n'y a rien à faire : l'adresse `/nom-du-dépôt/` est utilisée automatiquement.
+2. Rien d'autre à régler : l'adresse `/nom-du-dépôt/` est utilisée automatiquement.
+   Avec un nom de domaine personnalisé, il faudra adapter `BASE_URL` dans
+   `.github/workflows/static.yml`.
 3. Onglet **Actions** : activez les workflows si GitHub le demande, puis lancez
    **Deploy static content to Pages** (bouton **Run workflow**).
 4. Au bout de quelques minutes, le site est disponible à l’adresse
