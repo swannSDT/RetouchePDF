@@ -26,7 +26,8 @@ concurrency:
 # You will likely need to set BASE_URL to be the name of your repo eg 'bentopdf'
 env:
   SIMPLE_MODE: ${{ vars.SIMPLE_MODE }}
-  BASE_URL: ${{ vars.BASE_URL }}/
+  # Par défaut : /<nom-du-dépôt>/ (ex. /RetouchePDF/). Variable BASE_URL pour changer.
+  BASE_URL: ${{ vars.BASE_URL || format('/{0}', github.event.repository.name) }}/
   SITE_URL: ${{ vars.SITE_URL }}
   ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
   HUSKY: 0
