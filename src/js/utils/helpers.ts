@@ -1,4 +1,5 @@
 import createModule from '@neslinesli93/qpdf-wasm';
+import { downloadStepEnabled, queueDownload } from './download-step.js';
 import type { QpdfInstanceExtended } from '@/types';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { createIcons } from 'lucide';
@@ -72,6 +73,10 @@ export const formatBytes = (bytes: number, decimals = 1) => {
 };
 
 export const downloadFile = (blob: Blob, filename: string): void => {
+  if (downloadStepEnabled()) {
+    queueDownload(blob, filename);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

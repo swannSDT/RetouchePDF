@@ -1885,3 +1885,112 @@ details > summary .icon {
   gap: 0.25rem;
   padding: 0.25rem 0;
 }
+
+/* RetouchePDF: "ready" screen with the Télécharger button (download-step.ts) */
+.dl-step {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  background: rgba(17, 17, 19, 0.92);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+.dl-step-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 22px 22px;
+  border-radius: 20px;
+  background: #26262a;
+  border: 1px solid #3a3a40;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  color: #f3f4f6;
+}
+.dl-step-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #fff;
+}
+.dl-step-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.dl-step-message {
+  margin-top: 8px;
+  color: #9ca3af;
+  font-size: 0.925rem;
+}
+.dl-step-files {
+  margin: 18px 0 20px;
+  text-align: left;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.dl-step-files li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #1d1d20;
+  font-size: 0.9rem;
+}
+.dl-step-files li + li {
+  margin-top: 6px;
+}
+.dl-step-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dl-step-size {
+  flex: none;
+  color: #9ca3af;
+}
+.dl-step-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 58px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+}
+.dl-step-download:active {
+  transform: scale(0.99);
+}
+.dl-step-secondary {
+  width: 100%;
+  height: 48px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid #3f3f46;
+  background: transparent;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+.dl-step-secondary:hover {
+  background: #2f2f34;
+}
+.dl-step-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}

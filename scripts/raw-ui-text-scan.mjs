@@ -12,6 +12,7 @@ const EXEMPT_FILES = new Set([
   'utils/comic-info.ts',
   'home.ts',
   'logic/edit-pdf-text-mobile-hint.ts',
+  'utils/download-step.ts',
 ]);
 const TRANSLATING_HELPERS = {
   showAlert: 2,

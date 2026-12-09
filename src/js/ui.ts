@@ -1,4 +1,5 @@
 import { resetState } from './state.js';
+import { absorbSuccessAlert } from './utils/download-step.js';
 import { formatBytes, getPDFDocument } from './utils/helpers.js';
 import {
   renderPagesProgressively,
@@ -115,6 +116,7 @@ export const showAlert = (
   type: string = 'error',
   callback?: () => void
 ) => {
+  if (absorbSuccessAlert(type, trText(message), callback)) return;
   if (dom.alertTitle) dom.alertTitle.textContent = trText(title);
   if (dom.alertMessage) dom.alertMessage.textContent = trText(message);
   if (dom.alertModal) dom.alertModal.classList.remove('hidden');

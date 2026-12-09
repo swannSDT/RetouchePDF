@@ -1,4 +1,5 @@
 import './utils/map-upsert-polyfill.js';
+import { applyToolButtonLabel } from './utils/download-step.js';
 import './utils/setup-pdf-worker.js';
 import { categories } from './config/tools.js';
 import { dom, switchView, hideAlert } from './ui.js';
@@ -59,6 +60,7 @@ const init = async () => {
   await loadRuntimeConfig();
   injectLanguageSwitcher();
   applyTranslations();
+  applyToolButtonLabel();
 
   if (isCurrentPageDisabled()) {
     document.title = t('disabledTool.title') || trText('Tool Unavailable');
