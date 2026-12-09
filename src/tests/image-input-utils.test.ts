@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('heic2any', () => ({
   default: vi.fn(async ({ blob }: { blob: Blob }) => {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    return new Blob([bytes], { type: 'image/png' });
+    return new Blob([bytes], { type: 'image/jpeg' });
   }),
 }));
 
@@ -133,31 +133,31 @@ describe('image-input-utils', () => {
       expect(result).toBe(file);
     });
 
-    it('converts .heic file to .png via heic2any', async () => {
+    it('converts .heic file to .jpg via heic2any', async () => {
       const file = new File([new Uint8Array([1, 2, 3])], 'IMG.heic', {
         type: '',
       });
       const result = await preprocessImageFile(file);
       expect(heic2any).toHaveBeenCalledTimes(1);
-      expect(result.name).toBe('IMG.png');
-      expect(result.type).toBe('image/png');
+      expect(result.name).toBe('IMG.jpg');
+      expect(result.type).toBe('image/jpeg');
     });
 
-    it('converts .HEIC (uppercase) and renames to .png', async () => {
+    it('converts .HEIC (uppercase) and renames to .jpg', async () => {
       const file = new File([new Uint8Array([1, 2, 3])], 'PHOTO.HEIC', {
         type: '',
       });
       const result = await preprocessImageFile(file);
-      expect(result.name).toBe('PHOTO.png');
+      expect(result.name).toBe('PHOTO.jpg');
     });
 
-    it('converts .heif file to .png', async () => {
+    it('converts .heif file to .jpg', async () => {
       const file = new File([new Uint8Array([1, 2, 3])], 'photo.heif', {
         type: '',
       });
       const result = await preprocessImageFile(file);
       expect(heic2any).toHaveBeenCalledTimes(1);
-      expect(result.name).toBe('photo.png');
+      expect(result.name).toBe('photo.jpg');
     });
 
     it('wraps heic2any errors with the offending filename', async () => {
